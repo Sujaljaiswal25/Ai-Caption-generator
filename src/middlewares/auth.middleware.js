@@ -17,7 +17,7 @@ async function authMiddleware(req, res, next) {
       _id: decoded.id,
     });
 
-    res.user = user;
+    req.user = user;
     next();
 
   } catch (error) {
