@@ -63,7 +63,23 @@ async function loginController(req, res) {
   });
 }
 
+
+async function logoutController(req, res) {
+  // Clear the token cookie by setting it to an empty string and expiring it
+  res.cookie('token', '', {
+    expires: new Date(0),
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production' // Use secure in production
+  });
+
+  res.status(200).json({
+    message: 'User logged out successfully',
+  });
+}
+
 module.exports = {
   registerController,
   loginController,
+  logoutController,
 };
